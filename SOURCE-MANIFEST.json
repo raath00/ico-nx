@@ -24,13 +24,13 @@
     },
     {
       "file": "docs/BUILDING.md",
-      "bytes": 4812,
-      "sha256": "0896ff382e06a93133c8e393842d5337c2e9d682199b46d1e670021496b77046"
+      "bytes": 4714,
+      "sha256": "7aece75e4b84367e49a45155c3fa4f5c8aeca8f6d24a720d2753be7695c127b8"
     },
     {
       "file": "docs/GITHUB-DESCRIPTION.txt",
-      "bytes": 150,
-      "sha256": "c22f9094c6f3fb5b34b779563e038b1b50209347cac1a34a41e0055f1353984f"
+      "bytes": 149,
+      "sha256": "fd1092a4d2065252869262cbd7384b37ade69d84d48a3bc5d566f47603b8044e"
     },
     {
       "file": "docs/INSTALL-0.6.11.txt",
@@ -59,8 +59,8 @@
     },
     {
       "file": "game/boot.c",
-      "bytes": 2448,
-      "sha256": "d8620820c5dd98e7414a4cbcf997f27f3c84ce19651715d75af463a60b10ff1e"
+      "bytes": 2376,
+      "sha256": "a33b992d04381df55559d7529123134deed703211c3c972ef7216221cf88e047"
     },
     {
       "file": "game/boot.h",
@@ -69,8 +69,8 @@
     },
     {
       "file": "game/diag_nx.c",
-      "bytes": 7008,
-      "sha256": "bdb73a582754667be4c816310129c008d0029792cf9ac9f5882ac33605f420ed"
+      "bytes": 6856,
+      "sha256": "2fefc49e76a5296d9844ed235a1e06bd0089f0c131b8788b9204ee2a031dafdb"
     },
     {
       "file": "game/diag_nx.h",
@@ -84,8 +84,8 @@
     },
     {
       "file": "game/fs_nx.c",
-      "bytes": 1784,
-      "sha256": "e4c5d1a7a15e74ee149a44e9fce2829f5ccccbe448ee015a88a69c28d7c022a7"
+      "bytes": 1736,
+      "sha256": "ba4edd1a3731052d3a2f9014e9ae177e70ddc3da9849e442da2e863f49301436"
     },
     {
       "file": "game/fs_nx.h",
@@ -104,8 +104,8 @@
     },
     {
       "file": "game/gpu_profile.c",
-      "bytes": 2393,
-      "sha256": "223486340c1a716d60892bca21bf88da86aaa3cd3dd55d6060be5142164e4182"
+      "bytes": 2326,
+      "sha256": "de6b5f483c3d56ef6f5b5f10b5381720f83dfdebdb7114e9cba83146213b523b"
     },
     {
       "file": "game/gpu_profile.h",
@@ -144,8 +144,8 @@
     },
     {
       "file": "game/main_gpu_nx.c",
-      "bytes": 4450,
-      "sha256": "f31b1bbf7a25723f5f1e37fdc465aa04a3118e7ff2687493bcef65d2dc5374b8"
+      "bytes": 4319,
+      "sha256": "8e03511f8e665256025eed4a5dbd59f5685edba3fbb24a35528dcf99672206b8"
     },
     {
       "file": "gpu/dependencies.json",
@@ -299,8 +299,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 5970,
-      "sha256": "6b382ba6b643df10de2d654dd6ddd1b880fc6c31dfd510088c74c260cef7e543"
+      "bytes": 5835,
+      "sha256": "e7e2f64c6da742bbb08408286d0d42b6d391ce9fd2715ddf738ee725b7180af1"
     },
     {
       "file": "scripts/build-extractor.ps1",
@@ -349,13 +349,13 @@
     },
     {
       "file": "switch/arena_nx.c",
-      "bytes": 3981,
-      "sha256": "372f23d63f64f47c87676f51ee32957f349bdeb4456d31d0ab5075ebe482adcc"
+      "bytes": 3825,
+      "sha256": "381cac9656b4c41985b47b50c1694aae1e7ea56229ada9229943d7c1f876a82d"
     },
     {
       "file": "switch/fiber_nx.c",
-      "bytes": 5848,
-      "sha256": "7d1de672c7cb98fea1683a5f1df92942a602166e07953e7ae65b37e57bc73c9a"
+      "bytes": 5681,
+      "sha256": "3af8fe1a77cea9e5cac51b06378520fcd3ec7653bf1ea0ff4aff63364dbd4fd3"
     },
     {
       "file": "tests/audio_pull_test.c",
@@ -419,13 +419,13 @@
     },
     {
       "file": "tests/nx_fs_test.c",
-      "bytes": 2094,
-      "sha256": "72d4e3059552163e62107e1e56de9fee8ebd32b98d26561c5834a28bd7b1a6cd"
+      "bytes": 2044,
+      "sha256": "9c9e2f3e5783579a02b5af81964a10167a6bab7475dcc427101d47f918bda37d"
     },
     {
       "file": "THIRD_PARTY.md",
-      "bytes": 2915,
-      "sha256": "a569b171b47a48d3b0aa0a900d727e3e3b35b9a152d18cda355a95fae1ed9c11"
+      "bytes": 2866,
+      "sha256": "1bd009ff6dd0b28770026945d8c5ba94bcf261cfc8c87ea302413529cec0490d"
     },
     {
       "file": "tools/audit_nro.py",
@@ -434,8 +434,8 @@
     },
     {
       "file": "tools/export_source.py",
-      "bytes": 3346,
-      "sha256": "589e8f851433decad76d14367a4f05c029f9c24166c7c61fa740e6d46be586fe"
+      "bytes": 3526,
+      "sha256": "23c1348b7e5c878a0a0a70234a385f88796757beaaf56b77669dd153cefd615a"
     },
     {
       "file": "tools/extractor/CMakeLists.txt",

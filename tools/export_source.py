@@ -2,7 +2,6 @@
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
@@ -43,14 +42,16 @@ manifest = []
 for relative, file in sorted(files.items()):
     target = destination / relative
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(file, target)
+    # Git text blobs and checked-out scripts use LF on every host. Hash the
+    # exported bytes so the manifest also verifies after a fresh clone.
+    target.write_bytes(file.read_bytes().replace(b'\r\n', b'\n'))
     manifest.append({'file': relative.as_posix(), 'bytes': target.stat().st_size,
                      'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
 (destination / 'SOURCE-MANIFEST.json').write_text(json.dumps({
     'version': version, 'source_only': True, 'files': manifest,
     'excluded': ['game data', 'disc images', 'NRO/ELF binaries', 'device logs', 'saves',
                  'shader caches', 'upstream checkout', 'historical preview/test apps'],
-}, indent=2) + '\n')
+}, indent=2) + '\n', newline='\n')
 archive = Path(str(destination) + '.zip')
 with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as output:
     for relative in sorted(expected):
