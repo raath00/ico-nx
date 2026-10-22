@@ -1,0 +1,32 @@
+ICO-NX 0.6.11 — tighter upload memory and CPU scheduling
+
+The log showed two 64 MiB upload buffers for estimated needs around 34 MiB.
+Large buffers now round to 8 MiB steps: the same estimates reserve 40 MiB
+each, saving 48 MiB of combined headroom. Required data capacity, safe
+replacement and the smaller fallback allocation are retained. This reduces
+reserved space; it is not proof of fixing a leak or increasing FPS.
+
+The audio worker previously used the process default core, also used by
+the game/main Vulkan submission thread. It now queries allowed CPU cores
+once and prefers another application core (2, then 1 or 0), avoiding the
+current main core and core 3. If the query or explicit creation fails, it
+keeps the working process-default-core path.
+
+The 48 kHz mixer, 10 ms blocks, queue lead, priority, recursive SPU2 lock
+and shutdown ownership remain unchanged. The startup log records the
+selected core once. No gameplay profiling or recording is added.
+
+This is a global scheduling change for the whole game. Rendering is the
+same as 0.6.10, with identical compiled shaders: 960x540, 16:9, output
+1280x720, glow/fog on, motion blur/softening/depth of field off, FPS counter.
+Performance remains experimental. This build requires hardware play
+testing before claiming any FPS gain.
+
+Close MTP and launch switch/ico-nx/ico-nx.nro in full application mode.
+Wait for startup shader preparation. Menu and cutscenes are manual:
+A confirms, B goes back, Plus pauses or skips a permitted scene.
+Hold Minus+Plus for 1.5 seconds to exit.
+
+Compatibility and frame rate vary by location. Startup checks and host
+tests do not establish full-game compatibility or a stable frame rate.
+Keep your archive, saves and cache on SD.

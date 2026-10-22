@@ -1,0 +1,1 @@
+Experimental native Switch port of ico-pc using HOS adapters and Mesa Switch/NVK. External game data required. Performance optimization in progress.

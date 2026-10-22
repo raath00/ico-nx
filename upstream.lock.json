@@ -1,0 +1,14 @@
+{
+  "ico-pc": {
+    "url": "https://github.com/nathanialf/ico-pc.git",
+    "commit": "382f2f361ec402b8944d5cea84e06dec373140cf"
+  },
+  "libmpeg2": {
+    "url": "https://android.googlesource.com/platform/external/libmpeg2",
+    "commit": "a97c2a1f0a796dc32bed80d3353c69c5fc07c750"
+  },
+  "libchdr": {
+    "url": "https://github.com/rtissera/libchdr.git",
+    "commit": "93d8c239ff0d4e8d7722985992649fce12d2463b"
+  }
+}

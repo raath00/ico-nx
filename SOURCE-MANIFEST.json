@@ -1,0 +1,506 @@
+{
+  "version": "0.6.11",
+  "source_only": true,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "file": ".gitignore",
+      "bytes": 135,
+      "sha256": "04b8fedb4132b4969ca79407ce88536e47c0808c5478e4d3db82f06dde8d2205"
+    },
+    {
+      "file": "cmake/SwitchGame.cmake",
+      "bytes": 3108,
+      "sha256": "df64cbc7413870786d5df1060608d94302b16991c4dec595e442dd8fcf3e5f27"
+    },
+    {
+      "file": "cmake/VulkanNative.cmake",
+      "bytes": 1435,
+      "sha256": "fbf5870add8340c9cac0a9a70f75493bbd0554be754c5cbeebdc3ea5107cd188"
+    },
+    {
+      "file": "docs/BUILDING.md",
+      "bytes": 4812,
+      "sha256": "0896ff382e06a93133c8e393842d5337c2e9d682199b46d1e670021496b77046"
+    },
+    {
+      "file": "docs/GITHUB-DESCRIPTION.txt",
+      "bytes": 150,
+      "sha256": "c22f9094c6f3fb5b34b779563e038b1b50209347cac1a34a41e0055f1353984f"
+    },
+    {
+      "file": "docs/INSTALL-0.6.11.txt",
+      "bytes": 1731,
+      "sha256": "1fac8091a59b196d0e438a421fe72d8b37166db7f94a5162fb8daa41aad2542e"
+    },
+    {
+      "file": "game/audio_nx.c",
+      "bytes": 5210,
+      "sha256": "1286de2f1a80ef064c8100d7675619a829913cafbb3b6bd85759f4775718e5fb"
+    },
+    {
+      "file": "game/audio_nx.h",
+      "bytes": 478,
+      "sha256": "9a1482765384ba20ed3b4189cd9485c5d89443199dedeb54ec58797656273ed8"
+    },
+    {
+      "file": "game/audio_pull_nx.c",
+      "bytes": 3599,
+      "sha256": "9e8f6913e7f071d63bb1e16399682db8a8f7597fadbff43f24f98b0beb18e444"
+    },
+    {
+      "file": "game/audio_pull_nx.h",
+      "bytes": 214,
+      "sha256": "926e2adf8bec940db26ac1a7ece240b1e37830ddef1c5c2f78bf35c83dd33027"
+    },
+    {
+      "file": "game/boot.c",
+      "bytes": 2448,
+      "sha256": "d8620820c5dd98e7414a4cbcf997f27f3c84ce19651715d75af463a60b10ff1e"
+    },
+    {
+      "file": "game/boot.h",
+      "bytes": 155,
+      "sha256": "4dc4413a7e6b13b542c16b52f5a5a3d601571f79a5ba910141b3f8484ddc62cf"
+    },
+    {
+      "file": "game/diag_nx.c",
+      "bytes": 7008,
+      "sha256": "bdb73a582754667be4c816310129c008d0029792cf9ac9f5882ac33605f420ed"
+    },
+    {
+      "file": "game/diag_nx.h",
+      "bytes": 147,
+      "sha256": "f39e0c361341697497a7cc4c192219aa7c5a22292539c386f6a99512495943f0"
+    },
+    {
+      "file": "game/frame_clock.h",
+      "bytes": 1111,
+      "sha256": "4e05b2a3a89480f40a99246c606556b9775045e5062c9a0668517d414d53f467"
+    },
+    {
+      "file": "game/fs_nx.c",
+      "bytes": 1784,
+      "sha256": "e4c5d1a7a15e74ee149a44e9fce2829f5ccccbe448ee015a88a69c28d7c022a7"
+    },
+    {
+      "file": "game/fs_nx.h",
+      "bytes": 157,
+      "sha256": "f745bb9e9def983f50454265207ee20658cccf5b73fe1ba8c5524ccc9b3a3336"
+    },
+    {
+      "file": "game/gpu_hud_nx.c",
+      "bytes": 1733,
+      "sha256": "931a68d524f5be22e4d1183608072899d2e87cdd5da4d05c7b10128c6b87cff2"
+    },
+    {
+      "file": "game/gpu_hud_nx.h",
+      "bytes": 129,
+      "sha256": "c317bff8c3ca73c145a700bf2ce6b338109712068b9864ee7913dfede893a81c"
+    },
+    {
+      "file": "game/gpu_profile.c",
+      "bytes": 2393,
+      "sha256": "223486340c1a716d60892bca21bf88da86aaa3cd3dd55d6060be5142164e4182"
+    },
+    {
+      "file": "game/gpu_profile.h",
+      "bytes": 367,
+      "sha256": "c21725a9b78d8d2b6f6512bc38cb1b53bdaca2f16556327765560899e56c5b43"
+    },
+    {
+      "file": "game/gpu_startup_nx.c",
+      "bytes": 6847,
+      "sha256": "503d5ecd69c5bafd51861c76bccf5e72e8f829fb5bac17ef40c3ef4fc23ff6f7"
+    },
+    {
+      "file": "game/gpu_startup_nx.h",
+      "bytes": 220,
+      "sha256": "b85fc1e1cece58daf614b13e1358d123d4bd325ea0946d1e2e3846d4d10a23a5"
+    },
+    {
+      "file": "game/gpu_ui.c",
+      "bytes": 741,
+      "sha256": "a3abee750379014dbd7c1ff73f1cf30dd3bee2107aa0edfd365647b7f319a34e"
+    },
+    {
+      "file": "game/input_map.h",
+      "bytes": 640,
+      "sha256": "0599cf9b5d727625745b7497fe9ed476b790017b421991732ce3ea09576cc959"
+    },
+    {
+      "file": "game/input_nx.c",
+      "bytes": 2127,
+      "sha256": "e0b72392ab7555bb5c9e782e1dc1646f21fd70d790f61970401acf4e134eb727"
+    },
+    {
+      "file": "game/input_nx.h",
+      "bytes": 200,
+      "sha256": "210a1341910a4dc1607150a09a2a8012e6cc09f46579041ca3cb45550c9692db"
+    },
+    {
+      "file": "game/main_gpu_nx.c",
+      "bytes": 4450,
+      "sha256": "f31b1bbf7a25723f5f1e37fdc465aa04a3118e7ff2687493bcef65d2dc5374b8"
+    },
+    {
+      "file": "gpu/dependencies.json",
+      "bytes": 1285,
+      "sha256": "d6bd47616990f4f442cffc2fffa418d9e95db22b5b3431722896ea0b2af037f1"
+    },
+    {
+      "file": "gpu/fx_filter.hlsli",
+      "bytes": 1740,
+      "sha256": "edc4014d44345aca2dbe8c6b9c95f4cd22abf0e645ef39ed9f16597811d5d7eb"
+    },
+    {
+      "file": "gpu/rust_runtime.rs",
+      "bytes": 279,
+      "sha256": "bd77b128b2cdaa8fb99e89e13f4679cd95decbe501fbfd8d5ead9763256d9556"
+    },
+    {
+      "file": "include/data_probe.h",
+      "bytes": 451,
+      "sha256": "1cfd6b8720f8e53e195e9b1977bac8c52b38520b3a20d2867dbf362663ea1690"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 1076,
+      "sha256": "f2e7e824d6acfbd82a414755ca11ae95ecac91185caea16bc1a1a0bd1bab2d1d"
+    },
+    {
+      "file": "LICENSES/libnx.txt",
+      "bytes": 732,
+      "sha256": "1583be3ff52a6641813cb81394124c18bf2ad225efd03f2f59abcb72f0d8e293"
+    },
+    {
+      "file": "LICENSES/vulkan/Arimo-OFL.txt",
+      "bytes": 4384,
+      "sha256": "11cce536cd2f3864d767003af5dcd739e2e15818cf2279b6175edeadd3960992"
+    },
+    {
+      "file": "LICENSES/vulkan/Expat-COPYING.txt",
+      "bytes": 1144,
+      "sha256": "46336ab2fec900803e2f1a4253e325ac01d998efb09bc6906651f7259e636f76"
+    },
+    {
+      "file": "LICENSES/vulkan/ico-nx.txt",
+      "bytes": 1076,
+      "sha256": "f2e7e824d6acfbd82a414755ca11ae95ecac91185caea16bc1a1a0bd1bab2d1d"
+    },
+    {
+      "file": "LICENSES/vulkan/ico-pc.txt",
+      "bytes": 1936,
+      "sha256": "5863dd400e983ed3da8f00cca4ed44da13df942968a806a6d7834d2f7ca3547a"
+    },
+    {
+      "file": "LICENSES/vulkan/libchdr.txt",
+      "bytes": 1493,
+      "sha256": "e3989a7aee74a91b8cdbdfe204a6b8d03288863ec7533a21c51f1a987ba73539"
+    },
+    {
+      "file": "LICENSES/vulkan/libmpeg2-NOTICE.txt",
+      "bytes": 855,
+      "sha256": "081d4218afc0b63d08077a4eca27063f088d42244b5812f424670bb36402eee8"
+    },
+    {
+      "file": "LICENSES/vulkan/libmpeg2.txt",
+      "bytes": 10687,
+      "sha256": "fc89d11112d810d4d6cc1646d866206b4733f116e0cca1a5f633d00f16364c01"
+    },
+    {
+      "file": "LICENSES/vulkan/libnx.txt",
+      "bytes": 732,
+      "sha256": "1583be3ff52a6641813cb81394124c18bf2ad225efd03f2f59abcb72f0d8e293"
+    },
+    {
+      "file": "LICENSES/vulkan/lzma.txt",
+      "bytes": 261,
+      "sha256": "06721414a6decad6d6677feb470f01f47126e154d895d85bc1e17628697715e5"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-Apache-2.0.txt",
+      "bytes": 10045,
+      "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-BSL-1.0.txt",
+      "bytes": 1649,
+      "sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-license.rst",
+      "bytes": 1816,
+      "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-MIT.txt",
+      "bytes": 1372,
+      "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f"
+    },
+    {
+      "file": "LICENSES/vulkan/minicoro.txt",
+      "bytes": 2647,
+      "sha256": "2b3ac34bfa39ff1f84b1d07e7dd6d317a1e767542229f6c48c43494dc2496553"
+    },
+    {
+      "file": "LICENSES/vulkan/miniz.txt",
+      "bytes": 1162,
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
+    },
+    {
+      "file": "LICENSES/vulkan/NotoSansJP-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "file": "LICENSES/vulkan/NotoSansKR-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "file": "LICENSES/vulkan/Rust-COPYRIGHT.txt",
+      "bytes": 1571,
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
+    },
+    {
+      "file": "LICENSES/vulkan/Rust-LICENSE-APACHE.txt",
+      "bytes": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "file": "LICENSES/vulkan/Rust-LICENSE-MIT.txt",
+      "bytes": 1068,
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+    },
+    {
+      "file": "LICENSES/vulkan/stb.txt",
+      "bytes": 2510,
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+    },
+    {
+      "file": "LICENSES/vulkan/zlib-header.txt",
+      "bytes": 96829,
+      "sha256": "8a5579af72ea4f427ff00a4150f0ccb3fc5c1e4379f726e101133b1ab9fc600c"
+    },
+    {
+      "file": "LICENSES/vulkan/zstd.txt",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "file": "LICENSES/zstd.txt",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "file": "README.md",
+      "bytes": 5970,
+      "sha256": "6b382ba6b643df10de2d654dd6ddd1b880fc6c31dfd510088c74c260cef7e543"
+    },
+    {
+      "file": "scripts/build-extractor.ps1",
+      "bytes": 389,
+      "sha256": "f57cee65a29927560944ffacb020d7d398448a046f99cd52170d7b26cec76f31"
+    },
+    {
+      "file": "scripts/build-extractor.sh",
+      "bytes": 202,
+      "sha256": "eadc35d42430cd20a79ee6e576ff17b7c33cde5a35c32378ddc64f50f708788e"
+    },
+    {
+      "file": "scripts/build-gpu-game.ps1",
+      "bytes": 589,
+      "sha256": "5eb16548c8cb4704ca281d309550a70145d48827f4e185b9011acabcbc15af15"
+    },
+    {
+      "file": "scripts/build-gpu-game.sh",
+      "bytes": 814,
+      "sha256": "10ea47f7e2372c814cb287653fcfbe7b35e0b7d17fde4dc361a3c4497315d040"
+    },
+    {
+      "file": "scripts/check-gpu-host.sh",
+      "bytes": 3512,
+      "sha256": "caa9358d4ca533381bd370324b3ff18a7dac77fda2aa1ea625b394f798c1e24e"
+    },
+    {
+      "file": "scripts/fetch-upstream.ps1",
+      "bytes": 861,
+      "sha256": "23a91060dcf4b0f2a256afc1f301b6754ce7d742a5df607307d9e25d9fc6fafd"
+    },
+    {
+      "file": "scripts/prepare-data.ps1",
+      "bytes": 916,
+      "sha256": "1a37d1eb6a931f187a565362e5d7475cbeb579b0d5223f22acbd9f39f917780c"
+    },
+    {
+      "file": "scripts/stage-gpu-game.ps1",
+      "bytes": 1207,
+      "sha256": "5e3bcbfbb87254f5b5e35d523091f6cf31ea7994e2fb2cc066a1ada308702653"
+    },
+    {
+      "file": "src/data_probe.c",
+      "bytes": 2932,
+      "sha256": "fd9fa4b56441d4df03f698967dc32fc84ef8afa835c8dec61b17d0be51316989"
+    },
+    {
+      "file": "switch/arena_nx.c",
+      "bytes": 3981,
+      "sha256": "372f23d63f64f47c87676f51ee32957f349bdeb4456d31d0ab5075ebe482adcc"
+    },
+    {
+      "file": "switch/fiber_nx.c",
+      "bytes": 5848,
+      "sha256": "7d1de672c7cb98fea1683a5f1df92942a602166e07953e7ae65b37e57bc73c9a"
+    },
+    {
+      "file": "tests/audio_pull_test.c",
+      "bytes": 7511,
+      "sha256": "c89c96188090396e752554d56582336f2b4abe903ac73101f4a37ff99a313564"
+    },
+    {
+      "file": "tests/frame_clock_test.c",
+      "bytes": 1438,
+      "sha256": "29dc26c7cd626d2881079296c689c13eb3bb142abf4465f95dad7c9b13930df6"
+    },
+    {
+      "file": "tests/gpu_backend_profile_test.c",
+      "bytes": 1841,
+      "sha256": "46097ba4605cab08f47cb8fd5f4448e1ac838ad2fccd3ff549f6548355742341"
+    },
+    {
+      "file": "tests/gpu_filter_test.c",
+      "bytes": 2659,
+      "sha256": "a5a5d7043adef0887b9ebf733b12bdc7d88ba20ca6976efa9004ca27edf51783"
+    },
+    {
+      "file": "tests/gpu_hud_test.c",
+      "bytes": 2710,
+      "sha256": "250fc7c7abb52012c02e65f3250e7e80303f0d7aabedc5bab4e4d602f1edf1bf"
+    },
+    {
+      "file": "tests/gpu_profile_test.c",
+      "bytes": 3800,
+      "sha256": "42b4eb63a5a3f58f7cf391257763a452c86b709f6063917c3ba146d7f5bf48bb"
+    },
+    {
+      "file": "tests/gpu_scene_test.c",
+      "bytes": 5901,
+      "sha256": "125840fdf75b87a147b3e261c2340e8e213b8a67a65ad399bee1e3505be153ff"
+    },
+    {
+      "file": "tests/gpu_state_test.c",
+      "bytes": 4364,
+      "sha256": "661d1317313df4064f3133ba497ab26d440169e5f5c961037bd2b6a2a8595115"
+    },
+    {
+      "file": "tests/gpu_texa_test.c",
+      "bytes": 4067,
+      "sha256": "4725da25e1e4b13da000c12a311d5737aad0c670e1090252d0f4e1fda386fe09"
+    },
+    {
+      "file": "tests/gpu_upload_test.c",
+      "bytes": 2839,
+      "sha256": "26b293e8e0032d94f439c255004c5bc35be511436ffb979fdcd4c2d8abc1afb2"
+    },
+    {
+      "file": "tests/mock_nx/switch.h",
+      "bytes": 1735,
+      "sha256": "d09d483f964c0576d1d3e1b50c07c831aca67ab8e079cde2872cd06f64166763"
+    },
+    {
+      "file": "tests/nx_audio_test.c",
+      "bytes": 3947,
+      "sha256": "9ad58cd7b539041d6676a4c854e6fd6cada7b9c5384d37fdab12d3f9c411517e"
+    },
+    {
+      "file": "tests/nx_fs_test.c",
+      "bytes": 2094,
+      "sha256": "72d4e3059552163e62107e1e56de9fee8ebd32b98d26561c5834a28bd7b1a6cd"
+    },
+    {
+      "file": "THIRD_PARTY.md",
+      "bytes": 2915,
+      "sha256": "a569b171b47a48d3b0aa0a900d727e3e3b35b9a152d18cda355a95fae1ed9c11"
+    },
+    {
+      "file": "tools/audit_nro.py",
+      "bytes": 2568,
+      "sha256": "997a5442ee8031de0e328a3b7e7994d1a53733ec4d30f2162e5794a761b01144"
+    },
+    {
+      "file": "tools/export_source.py",
+      "bytes": 3346,
+      "sha256": "589e8f851433decad76d14367a4f05c029f9c24166c7c61fa740e6d46be586fe"
+    },
+    {
+      "file": "tools/extractor/CMakeLists.txt",
+      "bytes": 2212,
+      "sha256": "05796ccaf78a4bac78438026742edf13471248ae017575a42f315c26ca99ed65"
+    },
+    {
+      "file": "tools/ico_data.c",
+      "bytes": 1846,
+      "sha256": "9badfc5588b662fff7bda41c52d258876f31767059d280527416862f420fcfec"
+    },
+    {
+      "file": "tools/prepare_game_project.py",
+      "bytes": 9395,
+      "sha256": "5fb99ce0bc5e7b95f91c5f1470600d2ffd8a2a4704435f9daab5ef8f70e782bd"
+    },
+    {
+      "file": "tools/prepare_gpu_checks.py",
+      "bytes": 4332,
+      "sha256": "61ca8e5ff684f2261af40ddc02a5365b67000c2d57a89ddc2835403ad08d4961"
+    },
+    {
+      "file": "tools/prepare_gpu_renderer.py",
+      "bytes": 14077,
+      "sha256": "5927c766ab3e75e0666d07cc71f041ae12cb56c656b68e1271eb6475d2becfe9"
+    },
+    {
+      "file": "tools/prepare_vulkan_project.py",
+      "bytes": 5233,
+      "sha256": "5303090c5b8071295985a13be4db9614c35d6b033af8418f8f07825e8a05e071"
+    },
+    {
+      "file": "tools/prepare_vulkan_state.py",
+      "bytes": 3750,
+      "sha256": "8f824ec5c5772da9332a9919d6c19444384610a9352adaabb6030e2366160e4a"
+    },
+    {
+      "file": "tools/source-files.txt",
+      "bytes": 1631,
+      "sha256": "19360bec9b87e95e4776e22a52e76ed071da4cd1fcc59e62eadcf86a2684d73c"
+    },
+    {
+      "file": "tools/test_probe.py",
+      "bytes": 1784,
+      "sha256": "5b29eb277aa29d6a08d4705b93d17a872dfe2a872a2e9ddbdbccb69e9d9c568a"
+    },
+    {
+      "file": "upstream.lock.json",
+      "bytes": 417,
+      "sha256": "9c7784c69115f974f224c69849b80b2938712f1a6f0d6cc9fa29956236528a9b"
+    },
+    {
+      "file": "VERSION",
+      "bytes": 7,
+      "sha256": "ce339bcb67c6387fdf7305afb2ae596f2816d5c33b3424c081e7deaf7527c0dc"
+    }
+  ],
+  "excluded": [
+    "game data",
+    "disc images",
+    "NRO/ELF binaries",
+    "device logs",
+    "saves",
+    "shader caches",
+    "upstream checkout",
+    "historical preview/test apps"
+  ]
+}

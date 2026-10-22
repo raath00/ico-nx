@@ -1,0 +1,29 @@
+{
+  "mesa_switch": {
+    "repository": "https://github.com/danfromtico/mesa-switch",
+    "commit": "0ff52079ca9e9e837ed27eb95a8d239f439a1864",
+    "version": "26.2.4",
+    "artifact_id": 11781503719,
+    "workflow_run_id": 38329414110,
+    "artifact_sha256": "b6af7db8417f8ce8a2eb7f308915aaf9553d99c55b9c5ec121b30a99662f859d",
+    "local_sdk": "build/mesa-switch-audit/artifact/opt/devkitpro/portlibs/switch"
+  },
+  "rust": {
+    "version": "1.101.0-nightly (8d1a76430 2026-10-06)",
+    "distribution_date": "2026-10-07",
+    "target": "aarch64-unknown-linux-gnu",
+    "rustc_windows_xz_sha256": "45eb4a3be7210228f5fb121ea3763d985f520b6f21a2cc58952616913651e60c",
+    "target_std_xz_sha256": "679115aea4383ea6756d362d78c83c50e87476902e1066029118b366a1294bf9",
+    "runtime_source": "gpu/rust_runtime.rs"
+  },
+  "dxc_build_tool": {
+    "repository": "https://github.com/microsoft/DirectXShaderCompiler",
+    "tag": "v1.9.2609",
+    "commit": "01b62ad47db7dee3dd33f90e7339cf9e860b3f93",
+    "windows_archive": "dxc_2026_09_29.zip",
+    "sha256": "ad31b1fc8443175d204f77a611fdb3ef2ec42759bdc2f1167368de24a4a7e7f1",
+    "local_executable": "build/dxc/sdk/bin/x64/dxc.exe",
+    "shipped_in_nro": false
+  },
+  "devkitpro_dependencies": ["switch-zlib", "switch-libzstd", "switch-libexpat"]
+}
