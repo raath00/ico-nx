@@ -8,6 +8,7 @@ THIRD_PARTY.md
 LICENSES/
 docs/GITHUB-README.md => README.md
 docs/BUILDING.md
+docs/BUILDING-LINUX.md
 docs/GITHUB-DESCRIPTION.txt
 game/audio_nx.c
 game/audio_nx.h
@@ -65,11 +66,15 @@ tests/audio_pull_test.c
 tests/nx_fs_test.c
 tests/mock_nx/switch.h
 scripts/fetch-upstream.ps1
+scripts/fetch-upstream.py
+scripts/setup-gpu-linux.py
 scripts/build-gpu-game.ps1
 scripts/build-gpu-game.sh
 scripts/build-extractor.ps1
 scripts/build-extractor.sh
 scripts/check-gpu-host.sh
 scripts/prepare-data.ps1
+scripts/prepare-data.sh
 scripts/stage-gpu-game.ps1
+scripts/stage-gpu-game.sh
 docs/INSTALL-0.6.11.txt

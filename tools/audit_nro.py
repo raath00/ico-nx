@@ -5,6 +5,7 @@ These are build-content checks, not a legal opinion or a general asset detector.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -12,8 +13,21 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--nm', default='C:/devkitPro/devkitA64/bin/aarch64-none-elf-nm.exe')
-parser.add_argument('--default-icon', type=Path, default=Path('C:/devkitPro/libnx/default_icon.jpg'))
+devkitpro = Path(os.environ.get(
+    'DEVKITPRO',
+    'C:/devkitPro' if os.name == 'nt' else '/opt/devkitpro',
+))
+exe_suffix = '.exe' if os.name == 'nt' else ''
+
+parser.add_argument(
+    '--nm',
+    default=str(devkitpro / 'devkitA64/bin' / f'aarch64-none-elf-nm{exe_suffix}'),
+)
+parser.add_argument(
+    '--default-icon',
+    type=Path,
+    default=devkitpro / 'libnx/default_icon.jpg',
+)
 args = parser.parse_args()
 binary = root / 'build/gpu-game-switch/ico-nx.nro'
 elf = binary.with_name('ico_pc.elf')
