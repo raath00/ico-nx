@@ -44,22 +44,45 @@ to build the PC tool, then run:
 scripts/prepare-data.ps1 -DiscImage 'D:/MyGames/Ico-PAL.iso'
 ```
 
+On Linux, build the extractor and prepare the game data using:
+
+```sh
+bash scripts/build-extractor.sh
+bash scripts/prepare-data.sh "/path/to/Ico-PAL.iso"
+```
+
 Copy the resulting private `data/ico.o2r` to `switch/ico-nx/` on the SD card.
 Keep game data separate from the repository and public release packages.
-The extractor currently requires the documented Windows/MSYS2 environment;
-a standalone portable Windows distribution is not included.
+The extractor supports both Windows/MSYS2 and native Linux.
+A standalone portable distribution is not included.
 
 ## Build
 
-The supported development path is Windows with devkitPro MSYS2, devkitA64,
-libnx, Python, CMake and the pinned GPU SDK. See [BUILDING.md](docs/BUILDING.md)
-for the SDK locations, hashes and complete setup instructions.
+ICO-NX supports native development on Windows (devkitPro/MSYS2)
+and x86-64 Linux. Both platforms use the same pinned upstream
+revisions and GPU dependencies.
+
+- [Windows build instructions](docs/BUILDING.md)
+- [Linux build instructions](docs/BUILDING-LINUX.md)
+
+### Windows
 
 ```powershell
 scripts/fetch-upstream.ps1
 # Install the pinned GPU dependencies described in docs/BUILDING.md.
 scripts/build-gpu-game.ps1
 scripts/stage-gpu-game.ps1
+```
+
+### Linux
+
+After installing the prerequisites:
+
+```sh
+python3 scripts/fetch-upstream.py
+python3 scripts/setup-gpu-linux.py
+bash scripts/build-gpu-game.sh
+bash scripts/stage-gpu-game.sh
 ```
 
 The build produces `build/gpu-game-switch/ico-nx.nro`. The staged SD update
@@ -109,7 +132,9 @@ under `build/`, keeping the pinned upstream checkout unchanged.
 
 ## Validation and source export
 
-Build and host-check instructions are in [BUILDING.md](docs/BUILDING.md).
+Build instructions are available for [Windows](docs/BUILDING.md)
+and [Linux](docs/BUILDING-LINUX.md).
+Host-check instructions are documented in [BUILDING.md](docs/BUILDING.md).
 Host checks cover profiles, filtering guards, shader selection, upload
 allocation, Vulkan state reuse, audio ownership, pacing and cache recovery.
 They do not establish hardware frame rate or complete game compatibility.
