@@ -6,7 +6,7 @@ endif()
 get_target_property(platform_sources ico_platform SOURCES)
 foreach(source IN LISTS platform_sources)
     get_filename_component(name "${source}" NAME)
-    if(name MATCHES "^(arena|fiber|diag_host|report|symmap)\\.c$")
+    if(name MATCHES "^(arena|fiber|diag_host|report|symmap|vm_reserve)\\.c$")
         list(REMOVE_ITEM platform_sources "${source}")
     endif()
 endforeach()
@@ -53,6 +53,7 @@ target_link_libraries(ico_pc PRIVATE ico_render)
 
 file(STRINGS "${ICONX_ROOT}/VERSION" ICONX_VERSION LIMIT_COUNT 1)
 target_compile_definitions(ico_pc PRIVATE ICONX_GPU=1 ICO_NX_VERSION="${ICONX_VERSION}")
+
 nx_generate_nacp(OUTPUT ico-nx.nacp NAME "ICO-NX ${ICONX_VERSION}"
     AUTHOR "ICO-NX contributors" VERSION "${ICONX_VERSION}")
 nx_create_nro(ico_pc OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ico-nx.nro" NACP ico-nx.nacp)

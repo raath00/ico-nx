@@ -7,6 +7,8 @@
 #include <unistd.h>
 #include "diag_host.h"
 #include "diag_nx.h"
+#include "end_watch.h"
+#include "report.h"
 
 static int log_fd = -1;
 static char log_path[1024], activity[256], disc[128], version[128];
@@ -98,11 +100,6 @@ int ico_diag_float_fault(const char *site, const void *caller)
     return 1;
 }
 unsigned int ico_diag_float_faults(void) { return float_faults; }
-void ico_log_limit_write(IcoLogLimit *limit, const char *fmt, ...)
-{ va_list args; limit->written++; va_start(args, fmt); emit("", fmt, args); va_end(args); }
-void ico_log_limit_log_summary(void) { }
-int ico_log_limit_summary(char *out, size_t size) { if (size) { out[0] = 0; } return 0; }
-
 static void watchdog_main(void *arg)
 {
     (void)arg;
@@ -148,5 +145,89 @@ void ico_nx_diag_stop(void)
         threadWaitForExit(&watchdog);
         threadClose(&watchdog);
     }
-    if (log_fd >= 0) { close(log_fd); log_fd = -1; }
+    if (log_fd >= 0) {
+        ico_log_limit_log_summary();
+        close(log_fd);
+        log_fd = -1;
+    }
+}
+
+
+void ico_diag_exit_known(const char *why)
+{
+    end_watch_exit_known(why);
+}
+
+/* The desktop report archive writer is not used on HOS.
+ * Journal collection itself remains upstream's. */
+void ico_report_set_journal(size_t (*fn)(char *out, size_t cap))
+{
+    (void)fn;
+}
+
+void ico_host_gflag_range(int id, int write, int count, void *caller)
+{
+    static const char *const what[] = {"read", "set", "cleared"};
+
+    ico_log_limited("gflag: flag id past the disc's flags",
+        "gflag: flag %d %s past the disc's %d flags (from %p)",
+        id, what[write >= 0 && write <= 2 ? write : 0], count, caller);
+}
+
+void ico_host_item_held(int kind, int motion, int girl)
+{
+    ico_log_limited("item: an item taken",
+        "item: %s takes an item of kind %d (motion %d)",
+        girl ? "Yorda" : "Ico", kind, motion);
+}
+
+void ico_host_item_watch_null(int motion, float frame, float anim_frame)
+{
+    ico_log_limited("item watch: null item skipped",
+        "item watch: motion %d at frame %g (item frame %g), no item held",
+        motion, (double)anim_frame, (double)frame);
+}
+
+void ico_host_torch_out(int burn_time, int life, int flags)
+{
+    ico_log_limited("torch: a torch went out",
+        "torch: went out after %d frames (life %d, type %d)",
+        burn_time, life, flags);
+}
+
+void ico_host_torch_caught(int flags)
+{
+    ico_log_limited("torch: a torch caught fire",
+        "torch: caught fire from a nearby torch (type %d)", flags);
+}
+
+void ico_host_candle_flames(int asked, int placed)
+{
+    ico_log_limited("candle: flames placed",
+        "candle: %d of %d flames placed", placed, asked);
+}
+
+void ico_host_env_wall_reach(int field_case, int motion)
+{
+    static int seen[3];
+    const int i = field_case < 0 ? 0 : field_case > 0 ? 2 : 1;
+
+    if (!__atomic_exchange_n(&seen[i], 1, __ATOMIC_RELAXED)) {
+        ico_diag_log("env: wall-reach case %d first at motion %d",
+            field_case, motion);
+    }
+}
+
+void ico_host_stage_switch(int stage, float fade_in, float fade_out, int cmd,
+                           int queued, int queued_stage)
+{
+    ico_log_limited_n("stage switch request", 200u, 10u,
+        "stage switch: stage %d, fade in %g out %g, cmd %d",
+        stage, (double)fade_in, (double)fade_out, cmd);
+
+    if (queued > 0) {
+        ico_log_limited("stage switch request while one is queued",
+            "stage switch: stage %d then %d (%d queued)",
+            queued_stage, stage, queued);
+    }
 }

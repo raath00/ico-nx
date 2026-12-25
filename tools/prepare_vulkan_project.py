@@ -6,7 +6,6 @@ The pinned upstream checkout and the working 0.5.1 game build are preserved.
 from pathlib import Path
 import shutil
 import argparse
-from prepare_vulkan_state import adapt_state_cache
 
 root = Path(__file__).resolve().parents[1]
 source = root / 'upstream/ico-pc/port/rhi'
@@ -25,23 +24,34 @@ text = '#ifdef ICO_RHI_STATIC_NX\n#define VK_USE_PLATFORM_VI_NN 1\n#endif\n' + t
 header.write_text(text)
 device = target / 'vk/vk_device.c'
 text = device.read_text()
-# Generalise only the direct-link loader paths. MoltenVK-specific device
-# workarounds and feature limits remain conditional on MoltenVK itself.
+# Support directly linked NVK without enabling MoltenVK-specific
+# portability features or device workarounds.
 for marker in [
-    '/* The instance\'s API version',
-    '    return deviceApi >= VK_API_VERSION_1_3 && s_instanceApi',
-    '    uint32_t loaderVersion = VK_API_VERSION_1_0;',
-    '    s_instanceApi = loaderVersion < VK_API_VERSION_1_3',
-    '    /* the version the device is used at:',
-    '    /* SDL\'s surface and the backend must use the same statically linked driver. */',
+    "    uint32_t loaderVersion = VK_API_VERSION_1_0;",
+    "    /* SDL's surface and the backend must use the same statically linked driver. */",
 ]:
     old = '#ifdef ICO_RHI_MOLTENVK\n' + marker
-    if old not in text:
-        raise SystemExit(f'Static Vulkan adaptation marker missing: {marker}')
-    text = text.replace(old, '#if defined(ICO_RHI_MOLTENVK) || defined(ICO_RHI_STATIC_NX)\n' + marker, 1)
-for call in ['volkLoadInstanceOnly(g_vkr.instance);', 'volkLoadDevice(g_vkr.device);']:
-    text = text.replace('#ifndef ICO_RHI_MOLTENVK\n    '+call,
-        '#if !defined(ICO_RHI_MOLTENVK) && !defined(ICO_RHI_STATIC_NX)\n    '+call, 1)
+    new = '#if defined(ICO_RHI_MOLTENVK) || defined(ICO_RHI_STATIC_NX)\n' + marker
+    assert text.count(old) == 1, marker
+    text = text.replace(old, new, 1)
+
+# These paths require writable Volk function pointers, which are
+# unavailable when Vulkan functions are linked directly.
+for marker in [
+    "\n/* ICO_VK_FAKE_API=1.0:",
+    "    volkLoadInstanceOnly(g_vkr.instance);",
+    "    if (fake10) {",
+    "    volkLoadDevice(g_vkr.device);",
+]:
+    old = '#ifndef ICO_RHI_MOLTENVK\n' + marker
+    new = '#if !defined(ICO_RHI_MOLTENVK) && !defined(ICO_RHI_STATIC_NX)\n' + marker
+    assert text.count(old) == 1, marker
+    text = text.replace(old, new, 1)
+
+text = text.replace(
+    "the Vulkan loader differs from the linked MoltenVK driver",
+    "the Vulkan loader differs from the statically linked driver"
+)
 
 # RhiDeviceDesc's opaque window slot carries the native libnx NWindow on HOS.
 # No SDL loader, EGL or CPU framebuffer is involved in this path.
@@ -107,5 +117,4 @@ text = text.replace(needle, '''#ifdef ICO_RHI_NX_CACHE_FS
 #else
     ''' + needle + '\n#endif', 1)
 pipeline.write_text(text)
-adapt_state_cache(target)
 print(f'Prepared original ico-pc Vulkan RHI in {target}')

@@ -26,6 +26,8 @@ struct IcoFiber {
     VirtmemReservation *reservation;
 };
 
+static IcoFiber *slots[ICO_FIBER_POOL_SLOTS];
+
 static void mapped_free(void *ptr, size_t size, void *opaque)
 {
     IcoFiber *f = opaque;
@@ -103,7 +105,7 @@ static void fiber_main(mco_coro *co)
     f->fn(f->arg);
 }
 
-IcoFiber *ico_fiber_create(void (*fn)(void *), void *arg, size_t stack_size)
+static IcoFiber *create_fiber(void (*fn)(void *), void *arg, size_t stack_size)
 {
     IcoFiber *f = calloc(1, sizeof(*f));
     if (f == NULL) { return NULL; }
@@ -147,6 +149,12 @@ void ico_fiber_destroy(IcoFiber *f)
 {
     if (f == NULL) { return; }
     if (mco_destroy(f->co) != MCO_SUCCESS) { abort(); }
+    for (int i = 0; i < ICO_FIBER_POOL_SLOTS; i++) {
+        if (slots[i] == f) {
+            slots[i] = NULL;
+            break;
+        }
+    }
     free(f);
 }
 int ico_fiber_finished(IcoFiber *f) { return mco_status(f->co) == MCO_DEAD; }
@@ -163,5 +171,162 @@ int ico_fiber_current_stack(void **lo, void **hi)
     if (co == NULL) { return -1; }
     *lo = co->stack_base;
     *hi = (char *)co->stack_base + co->stack_size;
+    return 0;
+}
+
+
+/* Numbered scheduler slots, backed by individually guarded HOS stacks. */
+IcoFiber *ico_fiber_create_in_slot(int slot, void (*fn)(void *), void *arg)
+{
+    if (slot < 0 || slot >= ICO_FIBER_POOL_SLOTS || slots[slot]) {
+        return NULL;
+    }
+    slots[slot] = create_fiber(fn, arg, ICO_FIBER_STACK_SIZE);
+    return slots[slot];
+}
+
+IcoFiber *ico_fiber_create(void (*fn)(void *), void *arg, size_t stack_size)
+{
+    if (stack_size > ICO_FIBER_STACK_SIZE) {
+        return NULL;
+    }
+    for (int slot = ICO_FIBER_POOL_SLOTS - 1; slot >= 0; slot--) {
+        if (!slots[slot]) {
+            return ico_fiber_create_in_slot(slot, fn, arg);
+        }
+    }
+    return NULL;
+}
+
+IcoFiber *ico_fiber_create_host(void (*fn)(void *), void *arg)
+{
+    return create_fiber(fn, arg, ICO_FIBER_HOST_STACK_SIZE);
+}
+
+IcoFiber *ico_fiber_in_slot(int slot)
+{
+    return slot >= 0 && slot < ICO_FIBER_POOL_SLOTS
+        ? slots[slot] : NULL;
+}
+
+int ico_fiber_slot(const IcoFiber *f)
+{
+    if (f) {
+        for (int i = 0; i < ICO_FIBER_POOL_SLOTS; i++) {
+            if (slots[i] == f) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+int ico_fiber_slot_stack(int slot, uintptr_t *lo, uintptr_t *hi)
+{
+    IcoFiber *f = ico_fiber_in_slot(slot);
+    if (!f || !lo || !hi) {
+        return -1;
+    }
+    *lo = (uintptr_t)f->co->stack_base;
+    *hi = *lo + f->co->stack_size;
+    return 0;
+}
+
+void ico_fiber_slot_discard(int slot)
+{
+    ico_fiber_destroy(ico_fiber_in_slot(slot));
+}
+
+/* Switch fibers currently have individual mappings, not a contiguous
+ * save-state pool. Report that limitation rather than fake its layout. */
+int ico_fiber_pool_init_at(void *base)
+{
+    (void)base;
+    return -1;
+}
+
+void *ico_fiber_pool_base(void) { return NULL; }
+size_t ico_fiber_pool_slot_bytes(void) { return 0; }
+int ico_fiber_pool_pinned(void) { return 0; }
+
+/* Save-state serialization remains unsupported on this backend. */
+int ico_fiber_slot_save(int slot, IcoFiberImage *out)
+{
+    (void)slot;
+    (void)out;
+    return -1;
+}
+
+int ico_fiber_slot_restore(int slot, const IcoFiberImage *in,
+                           const IcoStateReloc *r)
+{
+    (void)slot;
+    (void)in;
+    (void)r;
+    return -1;
+}
+
+uint64_t ico_fiber_image_sp(const IcoFiberImage *img)
+{
+    (void)img;
+    return 0;
+}
+
+int ico_fiber_image_rewritten(const IcoFiberImage *img,
+                              size_t *off, size_t *n)
+{
+    (void)img;
+    (void)off;
+    (void)n;
+    return -1;
+}
+
+int ico_fiber_image_regs(const IcoFiberImage *img, size_t *off)
+{
+    (void)img;
+    (void)off;
+    return -1;
+}
+
+/* Windows-specific exception diagnostics. */
+int ico_fiber_guard_hit(uintptr_t addr)
+{
+    (void)addr;
+    return 0;
+}
+
+unsigned long ico_fiber_guard_limit_put_back(void)
+{
+    return 0;
+}
+
+int ico_fiber_guard_slot(uintptr_t addr)
+{
+    (void)addr;
+    return -1;
+}
+
+int ico_fiber_walk(const void *context, uintptr_t *pcs, int max)
+{
+    (void)context;
+    (void)pcs;
+    (void)max;
+    return 0;
+}
+
+int ico_stack_walk(const void *context, uintptr_t lo, uintptr_t hi,
+                   uintptr_t *pcs, int max)
+{
+    (void)context;
+    (void)lo;
+    (void)hi;
+    (void)pcs;
+    (void)max;
+    return 0;
+}
+
+int ico_fiber_fault_unhandled(const void *context)
+{
+    (void)context;
     return 0;
 }
