@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "vk_internal.h"
+#include "rhi_bind_cache.h"
 
 VkrState g_vkr;
 static VkrCmdList command;
@@ -50,6 +51,22 @@ int main(void)
     buffers[0].buffer=(VkBuffer)(uintptr_t)100;
     buffers[1].buffer=(VkBuffer)(uintptr_t)101;
     for(unsigned i=0;i<1000;i++)same_sets();
+
+    if (!rhi_bind_cache_enabled()) {
+        assert(vpCalls==1000&&scCalls==1000&&vbCalls==1000);
+        assert(ibCalls==1000&&stCalls==1000&&blCalls==1000);
+        assert(flushes==6000);
+        assert(viewport.y==540&&viewport.height==-540);
+        assert(viewport.maxDepth==1);
+        assert(scissor.extent.width==960);
+        assert(vertex[0]==buffers[0].buffer);
+        assert(indexBuffer==buffers[0].buffer);
+        assert(indexOffset==0&&stencil==0);
+        assert(blend[0]==0&&blend[1]==0&&blend[2]==0&&blend[3]==0);
+        puts("PASS: disabled binding cache emits all 6000 Vulkan commands");
+        return 0;
+    }
+
     assert(vpCalls==1&&scCalls==1&&vbCalls==1&&ibCalls==1&&stCalls==1&&blCalls==1);
     assert(flushes==6000); /* Preserve barrier processing even when a state set is redundant. */
     assert(viewport.y==540&&viewport.height==-540&&viewport.maxDepth==1);
