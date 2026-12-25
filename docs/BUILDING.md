@@ -17,8 +17,8 @@ No disc data is downloaded.
 The GPU dependencies have precise versions and SHA256 hashes in
 `gpu/dependencies.json`. Place them at these paths relative to the project:
 
-- Mesa Switch 26.2.4 HOS SDK from [mesa-switch](https://github.com/danfromtico/mesa-switch),
-  workflow run 38329414110, artifact 11781503719, extracted so
+- Mesa Switch 26.3.1 HOS SDK from [mesa-switch](https://github.com/danfromtico/mesa-switch),
+  workflow run 51624573892, artifact 17783609271, extracted so
   `build/mesa-switch-audit/artifact/opt/devkitpro/portlibs/switch/lib/libvulkan.a`
   and the adjacent `include/` exist. Downloading an Actions artifact may require
   your own GitHub login. No credentials are stored in this repository.
@@ -49,9 +49,9 @@ scripts/stage-gpu-game.ps1
 This produces `build/gpu-game-switch/ico-nx.nro` and a data-free SD update
 under `dist/current/switch/ico-nx/`. The stage includes a 540p/16:9 profile;
 the optional 720p profile also remains 16:9. `VERSION` is the version source.
-Shaders are compiled from the upstream source with the checked HOS
-profile, post-filter, hardware-sampler, alpha, fractional-shader and folded-blur adaptations
-in `tools/prepare_gpu_renderer.py`. No ISO or archive is read by
+Shaders are compiled from the pinned upstream renderer source.
+Switch platform and Vulkan integration adaptations are applied by
+`tools/prepare_game_project.py` and `tools/prepare_vulkan_project.py`. No ISO or archive is read by
 the build. GPU pipeline objects are prepared on the Switch before game boot.
 
 ## PC data tool
@@ -81,16 +81,18 @@ Run `scripts/check-gpu-host.sh` from devkitPro MSYS2. It checks 16:9 profiles,
 blur settings, pacing, FPS display positioning, cache file replacement and
 device-clock audio under a stalled main thread, including buffer ownership,
 allowed-core selection/default fallback and thread creation/start failure cleanup.
-They also check the generated HOS
-renderer profile and automatic fallback, and run upstream shader-arithmetic
-sweeps for the reciprocal helper used by the folded blur. Real generated
-Vulkan setters are checked with a recording sink; the real FX uniform builder
-and hardware filter guards are also exercised. The actual TEXA selector and
-upload metadata accessor are checked for constant alpha, all-level scans,
-stale/dirty uploads and fallback. Scene tests also exercise fractional-shader
-exclusions, warmup twin insertion and the actual TEXA flag builder. The checks
-require the pinned SDK Vulkan headers already used by the game build.
-The actual upload allocator is also tested for bounded capacity, safe replacement,
+The checks also exercise the generated HOS renderer profile and automatic
+fallback, and run upstream shader-arithmetic sweeps for the reciprocal
+helper used by folded blur. Real generated Vulkan setters are checked with
+a recording sink, with the upstream binding cache both enabled and disabled.
+The FX uniform builder is checked for logical dimensions, reciprocals and
+empty spans. TEXA tests cover alpha ranges, selector eligibility and upload
+metadata validity. Scene tests exercise pipeline-key insertion,
+deduplication, capacity and the actual TEXA flag builder across filters,
+wrap modes and mip modes.
+The checks require the pinned SDK Vulkan headers already used by the game
+build. Set MESA_SWITCH_SDK to override the default SDK location.
+The actual upload allocator is tested for growth, reuse, safe replacement,
 fallback and map/allocation failure without losing the old buffer.
 Run `tools/test_probe.py` with the built PC tool and a directory under `build/`
 to check rejection of missing/broken/forged archives. It uses synthetic data.

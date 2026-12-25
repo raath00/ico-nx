@@ -42,7 +42,7 @@ details see `upstream/ico-pc/docs/THIRD_PARTY.md`.
 ## Vulkan game integration
 
 The active Vulkan game build additionally statically links Mesa Switch/NVK
-26.2.4 and the matching Rust runtime, with Expat, Zstandard and zlib. Pinned
+26.3.1 and the matching Rust runtime, with Expat, Zstandard and zlib. Pinned
 versions and artifact hashes are in `gpu/dependencies.json`; notices ship in
 `licenses-vulkan/`. DXC v1.9.2609 is a build tool only and is not shipped in NRO.
 See `docs/BUILDING.md` for setup and validation instructions.

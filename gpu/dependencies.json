@@ -1,11 +1,11 @@
 {
   "mesa_switch": {
     "repository": "https://github.com/danfromtico/mesa-switch",
-    "commit": "0ff52079ca9e9e837ed27eb95a8d239f439a1864",
-    "version": "26.2.4",
-    "artifact_id": 11781503719,
-    "workflow_run_id": 38329414110,
-    "artifact_sha256": "b6af7db8417f8ce8a2eb7f308915aaf9553d99c55b9c5ec121b30a99662f859d",
+    "commit": "d952058cfe717439c685856a4931bfa1f3e1e3f7",
+    "version": "26.3.1",
+    "artifact_id": 17783609271,
+    "workflow_run_id": 51624573892,
+    "artifact_sha256": "83d35cc387de39b14e2011cd14e7df61d625a5b2ef5deb0aa51bd104b4db339d",
     "local_sdk": "build/mesa-switch-audit/artifact/opt/devkitpro/portlibs/switch"
   },
   "rust": {

@@ -1,7 +1,7 @@
 {
   "ico-pc": {
     "url": "https://github.com/nathanialf/ico-pc.git",
-    "commit": "382f2f361ec402b8944d5cea84e06dec373140cf"
+    "commit": "9eb6a3864ab7a5f48c8074d8a596f0972eb0ca22"
   },
   "libmpeg2": {
     "url": "https://android.googlesource.com/platform/external/libmpeg2",

@@ -11,7 +11,11 @@ gcc "${flags[@]}" tests/gpu_profile_test.c game/gpu_profile.c \
 build/gpu-host-check/profile.exe build/gpu-host-check
 
 gcc "${flags[@]}" -D__SWITCH__ tests/gpu_backend_profile_test.c \
-    build/gpu-game-src/port/render/rd_profile.c -Wl,--gc-sections \
+    build/gpu-game-src/port/render/rd_profile.c \
+    upstream/ico-pc/port/render/rd_device_rows.c \
+    upstream/ico-pc/port/rhi/rhi_device_table.c \
+    upstream/ico-pc/port/rhi/rhi_driver_version.c \
+    -Wl,--gc-sections \
     -o build/gpu-host-check/backend-profile.exe
 build/gpu-host-check/backend-profile.exe
 
@@ -25,20 +29,23 @@ build/gpu-host-check/texa.exe
 
 gcc "${flags[@]}" -Iupstream/ico-pc/port/shaders \
     tests/gpu_scene_test.c build/gpu-scene-excerpt.c \
-    build/gpu-texa-excerpt.c build/gpu-game-src/port/render/rd_pixel_plan.c \
+    build/gpu-texa-excerpt.c \
     -o build/gpu-host-check/scene.exe
 build/gpu-host-check/scene.exe
 
 gcc "${flags[@]}" tests/gpu_upload_test.c build/gpu-upload-excerpt.c \
+    upstream/ico-pc/port/render/rd_diag_notes.c \
     -o build/gpu-host-check/upload.exe
 build/gpu-host-check/upload.exe
 
-sdk=build/mesa-switch-audit/artifact/opt/devkitpro/portlibs/switch
+sdk="${MESA_SWITCH_SDK:-build/mesa-switch-audit/artifact/opt/devkitpro/portlibs/switch}"
 gcc "${flags[@]}" -DICO_RHI_MOLTENVK -I"$sdk/include" \
     -Ibuild/gpu-game-src/port/rhi/vk -Ibuild/gpu-game-src/port/rhi \
     tests/gpu_state_test.c build/vulkan-state-excerpt.c \
+    upstream/ico-pc/port/rhi/rhi_bind_cache.c \
     -o build/gpu-host-check/state.exe
-build/gpu-host-check/state.exe
+ICO_RHI_BIND_CACHE=1 build/gpu-host-check/state.exe
+ICO_RHI_BIND_CACHE=0 build/gpu-host-check/state.exe
 
 # The HLSL scalar arithmetic is valid C: use upstream's independent division
 # sweeps, including the reciprocal helper used by folded blur taps.

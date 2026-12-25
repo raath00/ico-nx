@@ -13,19 +13,164 @@
       "sha256": "04b8fedb4132b4969ca79407ce88536e47c0808c5478e4d3db82f06dde8d2205"
     },
     {
+      "file": "LICENSE",
+      "bytes": 1076,
+      "sha256": "f2e7e824d6acfbd82a414755ca11ae95ecac91185caea16bc1a1a0bd1bab2d1d"
+    },
+    {
+      "file": "LICENSES/libnx.txt",
+      "bytes": 732,
+      "sha256": "1583be3ff52a6641813cb81394124c18bf2ad225efd03f2f59abcb72f0d8e293"
+    },
+    {
+      "file": "LICENSES/vulkan/Arimo-OFL.txt",
+      "bytes": 4384,
+      "sha256": "11cce536cd2f3864d767003af5dcd739e2e15818cf2279b6175edeadd3960992"
+    },
+    {
+      "file": "LICENSES/vulkan/Expat-COPYING.txt",
+      "bytes": 1144,
+      "sha256": "46336ab2fec900803e2f1a4253e325ac01d998efb09bc6906651f7259e636f76"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-Apache-2.0.txt",
+      "bytes": 10045,
+      "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-BSL-1.0.txt",
+      "bytes": 1649,
+      "sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-MIT.txt",
+      "bytes": 1372,
+      "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f"
+    },
+    {
+      "file": "LICENSES/vulkan/Mesa-license.rst",
+      "bytes": 1816,
+      "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615"
+    },
+    {
+      "file": "LICENSES/vulkan/NotoSansJP-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "file": "LICENSES/vulkan/NotoSansKR-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "file": "LICENSES/vulkan/Rust-COPYRIGHT.txt",
+      "bytes": 1571,
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
+    },
+    {
+      "file": "LICENSES/vulkan/Rust-LICENSE-APACHE.txt",
+      "bytes": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "file": "LICENSES/vulkan/Rust-LICENSE-MIT.txt",
+      "bytes": 1068,
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+    },
+    {
+      "file": "LICENSES/vulkan/ico-nx.txt",
+      "bytes": 1076,
+      "sha256": "f2e7e824d6acfbd82a414755ca11ae95ecac91185caea16bc1a1a0bd1bab2d1d"
+    },
+    {
+      "file": "LICENSES/vulkan/ico-pc.txt",
+      "bytes": 1936,
+      "sha256": "5863dd400e983ed3da8f00cca4ed44da13df942968a806a6d7834d2f7ca3547a"
+    },
+    {
+      "file": "LICENSES/vulkan/libchdr.txt",
+      "bytes": 1493,
+      "sha256": "e3989a7aee74a91b8cdbdfe204a6b8d03288863ec7533a21c51f1a987ba73539"
+    },
+    {
+      "file": "LICENSES/vulkan/libmpeg2-NOTICE.txt",
+      "bytes": 855,
+      "sha256": "081d4218afc0b63d08077a4eca27063f088d42244b5812f424670bb36402eee8"
+    },
+    {
+      "file": "LICENSES/vulkan/libmpeg2.txt",
+      "bytes": 10687,
+      "sha256": "fc89d11112d810d4d6cc1646d866206b4733f116e0cca1a5f633d00f16364c01"
+    },
+    {
+      "file": "LICENSES/vulkan/libnx.txt",
+      "bytes": 732,
+      "sha256": "1583be3ff52a6641813cb81394124c18bf2ad225efd03f2f59abcb72f0d8e293"
+    },
+    {
+      "file": "LICENSES/vulkan/lzma.txt",
+      "bytes": 261,
+      "sha256": "06721414a6decad6d6677feb470f01f47126e154d895d85bc1e17628697715e5"
+    },
+    {
+      "file": "LICENSES/vulkan/minicoro.txt",
+      "bytes": 2647,
+      "sha256": "2b3ac34bfa39ff1f84b1d07e7dd6d317a1e767542229f6c48c43494dc2496553"
+    },
+    {
+      "file": "LICENSES/vulkan/miniz.txt",
+      "bytes": 1162,
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
+    },
+    {
+      "file": "LICENSES/vulkan/stb.txt",
+      "bytes": 2510,
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+    },
+    {
+      "file": "LICENSES/vulkan/zlib-header.txt",
+      "bytes": 96829,
+      "sha256": "8a5579af72ea4f427ff00a4150f0ccb3fc5c1e4379f726e101133b1ab9fc600c"
+    },
+    {
+      "file": "LICENSES/vulkan/zstd.txt",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "file": "LICENSES/zstd.txt",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "file": "README.md",
+      "bytes": 5835,
+      "sha256": "e7e2f64c6da742bbb08408286d0d42b6d391ce9fd2715ddf738ee725b7180af1"
+    },
+    {
+      "file": "THIRD_PARTY.md",
+      "bytes": 2866,
+      "sha256": "5bdec21dc85301c34fdd6fcf50dc83d16ba3eed3e702099468777f8645b102b9"
+    },
+    {
+      "file": "VERSION",
+      "bytes": 7,
+      "sha256": "ce339bcb67c6387fdf7305afb2ae596f2816d5c33b3424c081e7deaf7527c0dc"
+    },
+    {
       "file": "cmake/SwitchGame.cmake",
-      "bytes": 3108,
-      "sha256": "df64cbc7413870786d5df1060608d94302b16991c4dec595e442dd8fcf3e5f27"
+      "bytes": 3120,
+      "sha256": "2bd4b5318201e6872fb9691dd5198485c025f4eaed0a74f5568794257ba800f1"
     },
     {
       "file": "cmake/VulkanNative.cmake",
-      "bytes": 1435,
-      "sha256": "fbf5870add8340c9cac0a9a70f75493bbd0554be754c5cbeebdc3ea5107cd188"
+      "bytes": 2737,
+      "sha256": "eb8456e9cfdc4b1d1d2b5f90efb0f21481c6413f6d4f03019293118fa017120e"
     },
     {
       "file": "docs/BUILDING.md",
-      "bytes": 4714,
-      "sha256": "7aece75e4b84367e49a45155c3fa4f5c8aeca8f6d24a720d2753be7695c127b8"
+      "bytes": 4821,
+      "sha256": "40ec7b623ec1e3df4f28e5073c0831ae91694fc67f59ae02ee3bf83defaf9d3e"
     },
     {
       "file": "docs/GITHUB-DESCRIPTION.txt",
@@ -69,8 +214,8 @@
     },
     {
       "file": "game/diag_nx.c",
-      "bytes": 6856,
-      "sha256": "2fefc49e76a5296d9844ed235a1e06bd0089f0c131b8788b9204ee2a031dafdb"
+      "bytes": 9098,
+      "sha256": "664a89283d62fc0e7b6c6f87aaa2715ec42f062d0903b00cdc7bc3d7a2287b7f"
     },
     {
       "file": "game/diag_nx.h",
@@ -150,12 +295,7 @@
     {
       "file": "gpu/dependencies.json",
       "bytes": 1285,
-      "sha256": "d6bd47616990f4f442cffc2fffa418d9e95db22b5b3431722896ea0b2af037f1"
-    },
-    {
-      "file": "gpu/fx_filter.hlsli",
-      "bytes": 1740,
-      "sha256": "edc4014d44345aca2dbe8c6b9c95f4cd22abf0e645ef39ed9f16597811d5d7eb"
+      "sha256": "a22c9a84e5408c8323a0b104a841c01824f550228be6c5fbc738307ef9d6345b"
     },
     {
       "file": "gpu/rust_runtime.rs",
@@ -166,141 +306,6 @@
       "file": "include/data_probe.h",
       "bytes": 451,
       "sha256": "1cfd6b8720f8e53e195e9b1977bac8c52b38520b3a20d2867dbf362663ea1690"
-    },
-    {
-      "file": "LICENSE",
-      "bytes": 1076,
-      "sha256": "f2e7e824d6acfbd82a414755ca11ae95ecac91185caea16bc1a1a0bd1bab2d1d"
-    },
-    {
-      "file": "LICENSES/libnx.txt",
-      "bytes": 732,
-      "sha256": "1583be3ff52a6641813cb81394124c18bf2ad225efd03f2f59abcb72f0d8e293"
-    },
-    {
-      "file": "LICENSES/vulkan/Arimo-OFL.txt",
-      "bytes": 4384,
-      "sha256": "11cce536cd2f3864d767003af5dcd739e2e15818cf2279b6175edeadd3960992"
-    },
-    {
-      "file": "LICENSES/vulkan/Expat-COPYING.txt",
-      "bytes": 1144,
-      "sha256": "46336ab2fec900803e2f1a4253e325ac01d998efb09bc6906651f7259e636f76"
-    },
-    {
-      "file": "LICENSES/vulkan/ico-nx.txt",
-      "bytes": 1076,
-      "sha256": "f2e7e824d6acfbd82a414755ca11ae95ecac91185caea16bc1a1a0bd1bab2d1d"
-    },
-    {
-      "file": "LICENSES/vulkan/ico-pc.txt",
-      "bytes": 1936,
-      "sha256": "5863dd400e983ed3da8f00cca4ed44da13df942968a806a6d7834d2f7ca3547a"
-    },
-    {
-      "file": "LICENSES/vulkan/libchdr.txt",
-      "bytes": 1493,
-      "sha256": "e3989a7aee74a91b8cdbdfe204a6b8d03288863ec7533a21c51f1a987ba73539"
-    },
-    {
-      "file": "LICENSES/vulkan/libmpeg2-NOTICE.txt",
-      "bytes": 855,
-      "sha256": "081d4218afc0b63d08077a4eca27063f088d42244b5812f424670bb36402eee8"
-    },
-    {
-      "file": "LICENSES/vulkan/libmpeg2.txt",
-      "bytes": 10687,
-      "sha256": "fc89d11112d810d4d6cc1646d866206b4733f116e0cca1a5f633d00f16364c01"
-    },
-    {
-      "file": "LICENSES/vulkan/libnx.txt",
-      "bytes": 732,
-      "sha256": "1583be3ff52a6641813cb81394124c18bf2ad225efd03f2f59abcb72f0d8e293"
-    },
-    {
-      "file": "LICENSES/vulkan/lzma.txt",
-      "bytes": 261,
-      "sha256": "06721414a6decad6d6677feb470f01f47126e154d895d85bc1e17628697715e5"
-    },
-    {
-      "file": "LICENSES/vulkan/Mesa-Apache-2.0.txt",
-      "bytes": 10045,
-      "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12"
-    },
-    {
-      "file": "LICENSES/vulkan/Mesa-BSL-1.0.txt",
-      "bytes": 1649,
-      "sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d"
-    },
-    {
-      "file": "LICENSES/vulkan/Mesa-license.rst",
-      "bytes": 1816,
-      "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615"
-    },
-    {
-      "file": "LICENSES/vulkan/Mesa-MIT.txt",
-      "bytes": 1372,
-      "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f"
-    },
-    {
-      "file": "LICENSES/vulkan/minicoro.txt",
-      "bytes": 2647,
-      "sha256": "2b3ac34bfa39ff1f84b1d07e7dd6d317a1e767542229f6c48c43494dc2496553"
-    },
-    {
-      "file": "LICENSES/vulkan/miniz.txt",
-      "bytes": 1162,
-      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
-    },
-    {
-      "file": "LICENSES/vulkan/NotoSansJP-OFL.txt",
-      "bytes": 4388,
-      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
-    },
-    {
-      "file": "LICENSES/vulkan/NotoSansKR-OFL.txt",
-      "bytes": 4388,
-      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
-    },
-    {
-      "file": "LICENSES/vulkan/Rust-COPYRIGHT.txt",
-      "bytes": 1571,
-      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
-    },
-    {
-      "file": "LICENSES/vulkan/Rust-LICENSE-APACHE.txt",
-      "bytes": 9723,
-      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
-    },
-    {
-      "file": "LICENSES/vulkan/Rust-LICENSE-MIT.txt",
-      "bytes": 1068,
-      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
-    },
-    {
-      "file": "LICENSES/vulkan/stb.txt",
-      "bytes": 2510,
-      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
-    },
-    {
-      "file": "LICENSES/vulkan/zlib-header.txt",
-      "bytes": 96829,
-      "sha256": "8a5579af72ea4f427ff00a4150f0ccb3fc5c1e4379f726e101133b1ab9fc600c"
-    },
-    {
-      "file": "LICENSES/vulkan/zstd.txt",
-      "bytes": 1549,
-      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
-    },
-    {
-      "file": "LICENSES/zstd.txt",
-      "bytes": 1549,
-      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
-    },
-    {
-      "file": "README.md",
-      "bytes": 5835,
-      "sha256": "e7e2f64c6da742bbb08408286d0d42b6d391ce9fd2715ddf738ee725b7180af1"
     },
     {
       "file": "scripts/build-extractor.ps1",
@@ -324,8 +329,8 @@
     },
     {
       "file": "scripts/check-gpu-host.sh",
-      "bytes": 3512,
-      "sha256": "caa9358d4ca533381bd370324b3ff18a7dac77fda2aa1ea625b394f798c1e24e"
+      "bytes": 3817,
+      "sha256": "a60ac231802cf64a43de86bd19182e11ddb861442e96cbfa6fe6a34ec830e8ed"
     },
     {
       "file": "scripts/fetch-upstream.ps1",
@@ -349,13 +354,13 @@
     },
     {
       "file": "switch/arena_nx.c",
-      "bytes": 3825,
-      "sha256": "381cac9656b4c41985b47b50c1694aae1e7ea56229ada9229943d7c1f876a82d"
+      "bytes": 3936,
+      "sha256": "a3a10ac9cd5dfeca0b844208d621ce5a1d8861da68e055f27da9f6f6a1926d75"
     },
     {
       "file": "switch/fiber_nx.c",
-      "bytes": 5681,
-      "sha256": "3af8fe1a77cea9e5cac51b06378520fcd3ec7653bf1ea0ff4aff63364dbd4fd3"
+      "bytes": 9165,
+      "sha256": "091fcedba9e6f47b5ab2869646bee49704354ea5b689d375b5b037e831806c8b"
     },
     {
       "file": "tests/audio_pull_test.c",
@@ -369,13 +374,13 @@
     },
     {
       "file": "tests/gpu_backend_profile_test.c",
-      "bytes": 1841,
-      "sha256": "46097ba4605cab08f47cb8fd5f4448e1ac838ad2fccd3ff549f6548355742341"
+      "bytes": 2732,
+      "sha256": "449a6afb98c5c902c5d90a202c4ae0df7c9ac654bffaad8ecb01f3a68f0a99ee"
     },
     {
       "file": "tests/gpu_filter_test.c",
-      "bytes": 2659,
-      "sha256": "a5a5d7043adef0887b9ebf733b12bdc7d88ba20ca6976efa9004ca27edf51783"
+      "bytes": 1186,
+      "sha256": "e3fd2fa9ab1b5ea366dc2633f6decf179ac96880a243e23317f4e4e4dfb6bfdc"
     },
     {
       "file": "tests/gpu_hud_test.c",
@@ -389,23 +394,23 @@
     },
     {
       "file": "tests/gpu_scene_test.c",
-      "bytes": 5901,
-      "sha256": "125840fdf75b87a147b3e261c2340e8e213b8a67a65ad399bee1e3505be153ff"
+      "bytes": 3332,
+      "sha256": "cf3895c2838e8ec1b1b5b3ef3be12fc5a5d89c541de483e09cdbecb771d49c11"
     },
     {
       "file": "tests/gpu_state_test.c",
-      "bytes": 4364,
-      "sha256": "661d1317313df4064f3133ba497ab26d440169e5f5c961037bd2b6a2a8595115"
+      "bytes": 5028,
+      "sha256": "763ac4f51e5785f3af5d9d4f12b93362c312c6c9aba6264a579a5426b7c0c27e"
     },
     {
       "file": "tests/gpu_texa_test.c",
-      "bytes": 4067,
-      "sha256": "4725da25e1e4b13da000c12a311d5737aad0c670e1090252d0f4e1fda386fe09"
+      "bytes": 3947,
+      "sha256": "101a26634f8930a147126441da1b77d45a457e220644fb84ade2c05d6bf2697b"
     },
     {
       "file": "tests/gpu_upload_test.c",
-      "bytes": 2839,
-      "sha256": "26b293e8e0032d94f439c255004c5bc35be511436ffb979fdcd4c2d8abc1afb2"
+      "bytes": 2883,
+      "sha256": "98fdbf9790f5cbffa164bd0063db77bb120919e92785f44263d93f6fca83d484"
     },
     {
       "file": "tests/mock_nx/switch.h",
@@ -421,11 +426,6 @@
       "file": "tests/nx_fs_test.c",
       "bytes": 2044,
       "sha256": "9c9e2f3e5783579a02b5af81964a10167a6bab7475dcc427101d47f918bda37d"
-    },
-    {
-      "file": "THIRD_PARTY.md",
-      "bytes": 2866,
-      "sha256": "1bd009ff6dd0b28770026945d8c5ba94bcf261cfc8c87ea302413529cec0490d"
     },
     {
       "file": "tools/audit_nro.py",
@@ -449,33 +449,23 @@
     },
     {
       "file": "tools/prepare_game_project.py",
-      "bytes": 9395,
-      "sha256": "5fb99ce0bc5e7b95f91c5f1470600d2ffd8a2a4704435f9daab5ef8f70e782bd"
+      "bytes": 16319,
+      "sha256": "a26b0ff4161c9a426a8a5fcf34d41ad1de55fe44e8d9af10765fc8c5cdbbdb93"
     },
     {
       "file": "tools/prepare_gpu_checks.py",
-      "bytes": 4332,
-      "sha256": "61ca8e5ff684f2261af40ddc02a5365b67000c2d57a89ddc2835403ad08d4961"
-    },
-    {
-      "file": "tools/prepare_gpu_renderer.py",
-      "bytes": 14077,
-      "sha256": "5927c766ab3e75e0666d07cc71f041ae12cb56c656b68e1271eb6475d2becfe9"
+      "bytes": 4704,
+      "sha256": "2c7c3d1f470779e8c19bdc35e77527d72f5c25c2695a02a1e32c2634bb9237de"
     },
     {
       "file": "tools/prepare_vulkan_project.py",
-      "bytes": 5233,
-      "sha256": "5303090c5b8071295985a13be4db9614c35d6b033af8418f8f07825e8a05e071"
-    },
-    {
-      "file": "tools/prepare_vulkan_state.py",
-      "bytes": 3750,
-      "sha256": "8f824ec5c5772da9332a9919d6c19444384610a9352adaabb6030e2366160e4a"
+      "bytes": 5273,
+      "sha256": "12f389adf5f62f4e9b00d1655bcd5089f4050e713898060196ec445e647548cb"
     },
     {
       "file": "tools/source-files.txt",
-      "bytes": 1631,
-      "sha256": "19360bec9b87e95e4776e22a52e76ed071da4cd1fcc59e62eadcf86a2684d73c"
+      "bytes": 1551,
+      "sha256": "d1c90dcf01ceb8696d090cf151acdcaff82b439389e929c79c3bab3603a8b959"
     },
     {
       "file": "tools/test_probe.py",
@@ -485,12 +475,7 @@
     {
       "file": "upstream.lock.json",
       "bytes": 417,
-      "sha256": "9c7784c69115f974f224c69849b80b2938712f1a6f0d6cc9fa29956236528a9b"
-    },
-    {
-      "file": "VERSION",
-      "bytes": 7,
-      "sha256": "ce339bcb67c6387fdf7305afb2ae596f2816d5c33b3424c081e7deaf7527c0dc"
+      "sha256": "19e7d1506fd5fd4ed13bc2a1aee3f7d0ee6368ac3418f7ae6cb22dc5564211a3"
     }
   ],
   "excluded": [

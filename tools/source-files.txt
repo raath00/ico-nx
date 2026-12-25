@@ -37,15 +37,12 @@ cmake/SwitchGame.cmake
 cmake/VulkanNative.cmake
 gpu/dependencies.json
 gpu/rust_runtime.rs
-gpu/fx_filter.hlsli
 include/data_probe.h
 src/data_probe.c
 tools/ico_data.c
 tools/extractor/CMakeLists.txt
 tools/prepare_game_project.py
 tools/prepare_vulkan_project.py
-tools/prepare_vulkan_state.py
-tools/prepare_gpu_renderer.py
 tools/prepare_gpu_checks.py
 tools/test_probe.py
 tools/audit_nro.py

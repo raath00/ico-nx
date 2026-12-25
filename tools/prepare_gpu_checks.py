@@ -15,8 +15,14 @@ for name in ('viewport','scissor','vertex_buffer','index_buffer','stencil_ref','
     begin=text.index(f'void rhi_cmd_set_{name}(')
     end=text.index('\n}\n',begin)+3
     functions.append(text[begin:end])
-excerpt='#include "vk_internal.h"\n#include <string.h>\nvoid vkr_flush_barriers(VkrCmdList *c);\n'
-excerpt+='\n'.join(functions)
+excerpt='#include "vk_internal.h"\n#include "rhi_bind_cache.h"\n#include <string.h>\nvoid vkr_flush_barriers(VkrCmdList *c);\n'
+known = [
+    line for line in text.splitlines()
+    if line.startswith("#define VKR_KNOW_")
+]
+assert known, "Missing upstream Vulkan state cache definitions"
+excerpt += '\n'.join(known) + '\n'
+excerpt += '\n'.join(functions)
 (root/'build/vulkan-state-excerpt.c').write_text(excerpt)
 print('Prepared exact command setters for the Vulkan state regression.')
 
@@ -72,7 +78,10 @@ excerpt += '''void ico_nx_test_texa_flags(const Replay *r, const RdDrawPass *dp,
 print('Prepared exact key insertion and TEXA flags for the scene regression.')
 
 text = (root/'build/gpu-game-src/port/render/rd_upload.c').read_text()
-excerpt = '#include "rd_internal.h"\nuint64_t g_rdRingFailOver;\n'
+excerpt = '#include "rd_internal.h"\n#include "rd_diag_notes.h"\nuint64_t g_rdRingFailOver;\n'
+begin = text.index('static RdRingNote s_ringNote[')
+end = text.index(';', begin) + 1
+excerpt += text[begin:end] + '\n'
 for name in ('static bool newRing(', 'bool rd__ensure_ring('):
     begin = text.index(name)
     end = text.index('\n}\n', begin) + 3

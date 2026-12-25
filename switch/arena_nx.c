@@ -154,3 +154,9 @@ void ico_heap_stats_reset(void)
 {
     n_stats = 0;
 }
+
+int ico_arena_pinned(void)
+{
+    return arena != NULL &&
+           (uintptr_t)arena == ICO_ARENA_PIN_BASE;
+}

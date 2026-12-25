@@ -155,10 +155,269 @@ fs = fs.replace('    return fopen(path, mode);',
 needle = '    if (rename(from, to) != 0) {'
 assert needle in fs
 fs = fs.replace(needle, '#ifdef __SWITCH__\n    return ico_nx_rename_replace(from, to);\n#endif\n' + needle)
+
+# HOS does not expose the desktop statfs filesystem-type interface.
+old = '#if !defined(_WIN32)\n#if defined(__APPLE__)'
+new = '#if !defined(_WIN32) && !defined(__SWITCH__)\n#if defined(__APPLE__)'
+assert fs.count(old) == 1
+fs = fs.replace(old, new, 1)
+
+old = '''#else
+    {
+        struct statfs sf;
+        const char *w = "fixed";'''
+
+new = '''#elif defined(__SWITCH__)
+    return drive_word(out, n,
+        strncmp(path, "sdmc:/", 6) == 0 ? "removable" : "unknown");
+#else
+    {
+        struct statfs sf;
+        const char *w = "fixed";'''
+
+assert fs.count(old) == 1
+fs = fs.replace(old, new, 1)
+
+old = '''#else
+    {
+        struct statfs sf;
+        const char *w = NULL;'''
+
+new = '''#elif defined(__SWITCH__)
+    /* The filesystem format is not available through this interface. */
+    (void)path;
+    (void)out;
+    (void)n;
+    return -1;
+#else
+    {
+        struct statfs sf;
+        const char *w = NULL;'''
+
+assert fs.count(old) == 1
+fs = fs.replace(old, new, 1)
+
 (overlay / 'port/platform/host_fs.c').write_text(fs, encoding='utf-8')
 
+# Construct restore backup paths without truncating filenames.
+backup = (source / 'port/platform/backup.c').read_text()
+
+marker = 'IcoBackupResult ico_backup_apply_pending('
+assert backup.count(marker) == 1
+
+backup = backup.replace(marker, '''static int restore_old_path(char *out, size_t cap,
+                            const char *path, long long now, int number)
+{
+    char suffix[64];
+    int n;
+
+    if (number > 0) {
+        n = snprintf(suffix, sizeof(suffix), ".old-%lld-%d", now, number);
+    } else {
+        n = snprintf(suffix, sizeof(suffix), ".old-%lld", now);
+    }
+
+    const size_t len = strlen(path);
+    if (n < 0 || (size_t)n >= sizeof(suffix) ||
+        len >= cap || (size_t)n >= cap - len) {
+        return -1;
+    }
+
+    memcpy(out, path, len);
+    memcpy(out + len, suffix, (size_t)n + 1);
+    return 0;
+}
+
+''' + marker, 1)
+
+old = '''            snprintf(old[k], sizeof(old[k]), "%s.old-%lld", target[k], now) >=
+                (int)sizeof(old[k])) {'''
+
+new = '''            restore_old_path(old[k], sizeof(old[k]), target[k], now, 0) != 0) {'''
+
+assert backup.count(old) == 1
+backup = backup.replace(old, new, 1)
+
+old = '''        for (int u = 2; exists(old[k]) && u < 100; u++) {
+            snprintf(old[k], sizeof(old[k]), "%s.old-%lld-%d", target[k], now, u);
+        }'''
+
+new = '''        for (int u = 2; exists(old[k]) && u < 100; u++) {
+            if (restore_old_path(old[k], sizeof(old[k]), target[k], now, u) != 0) {
+                say(out, "the path of %s is too long%s", it.name[k], NULL);
+                r = ICO_BACKUP_WRITE;
+                break;
+            }
+        }
+        if (r != ICO_BACKUP_OK) {
+            break;
+        }
+        if (exists(old[k])) {
+            say(out, "no unused backup name for %s%s", it.name[k], NULL);
+            r = ICO_BACKUP_WRITE;
+            break;
+        }'''
+
+assert backup.count(old) == 1
+backup = backup.replace(old, new, 1)
+
+(overlay / 'port/platform/backup.c').write_text(backup)
+
+# HOS uses the applet lifecycle rather than desktop POSIX signals.
+end_watch = (source / 'port/platform/end_watch.c').read_text()
+
+old = '#if !defined(_WIN32) && !defined(__ANDROID__)'
+new = old + ' && !defined(__SWITCH__)'
+
+assert end_watch.count(old) == 1
+end_watch = end_watch.replace(old, new, 1)
+end_watch = end_watch.replace(
+    '#else /* Windows, Android */',
+    '#else /* Windows, Android, Switch */'
+)
+
+(overlay / 'port/platform/end_watch.c').write_text(end_watch)
+
+# Obtain the native executable's image ranges from libnx's linker symbols.
+state = (source / 'port/platform/state_check.c').read_text()
+
+old = '#else\n#include <link.h>\n#endif'
+new = '#elif !defined(__SWITCH__)\n#include <link.h>\n#endif'
+
+assert state.count(old) == 1
+state = state.replace(old, new, 1)
+
+old = '#else\n\ntypedef struct ImageFind {'
+
+new = '''#elif defined(__SWITCH__)
+
+/* Boundaries supplied by libnx's switch.ld. */
+extern const unsigned char _start[];
+extern const unsigned char __rodata_start[];
+extern const unsigned char __relro_start[];
+extern const unsigned char __bss_end__[];
+
+int ico_state_image_range(IcoStateImage *out)
+{
+    const uint64_t lo = (uintptr_t)_start;
+    const uint64_t ro = (uintptr_t)__rodata_start;
+    const uint64_t data = (uintptr_t)__relro_start;
+    const uint64_t hi = (uintptr_t)__bss_end__;
+    const uint64_t probe =
+        (uintptr_t)(const void *)ico_state_image_range;
+
+    memset(out, 0, sizeof(*out));
+
+    if (!lo || lo >= ro || ro >= data || data >= hi ||
+        probe < lo || probe >= ro) {
+        return -1;
+    }
+
+    out->lo = lo;
+    out->hi = hi;
+    out->text_lo = lo;
+    out->text_hi = ro;
+    out->n_ro = 1;
+    out->ro_lo[0] = ro;
+    out->ro_hi[0] = data;
+
+    return 0;
+}
+
+#else
+
+typedef struct ImageFind {'''
+
+assert state.count(old) == 1
+state = state.replace(old, new, 1)
+
+(overlay / 'port/platform/state_check.c').write_text(state)
+
+# HOS CPU count: use the cores actually permitted to this process.
+thread = (source / 'port/platform/ico_thread.c').read_text()
+
+old = '#include <time.h>\n#include <unistd.h>'
+new = old + '\n#ifdef __SWITCH__\n#include <switch.h>\n#endif'
+
+assert thread.count(old) == 1
+thread = thread.replace(old, new, 1)
+
+old = '''    const long n = sysconf(_SC_NPROCESSORS_ONLN);
+
+    return n > 0 ? (int)n : 1;'''
+
+new = '''#ifdef __SWITCH__
+    u64 mask = 0;
+    if (R_SUCCEEDED(svcGetInfo(&mask, InfoType_CoreMask,
+                               CUR_PROCESS_HANDLE, 0)) && mask) {
+        return __builtin_popcountll(mask);
+    }
+    return 1;
+#else
+    const long n = sysconf(_SC_NPROCESSORS_ONLN);
+
+    return n > 0 ? (int)n : 1;
+#endif'''
+
+assert thread.count(old) == 1
+thread = thread.replace(old, new, 1)
+
+(overlay / 'port/platform/ico_thread.c').write_text(thread)
+
+
+# Keep the asynchronous picture readback without depending on SDL3.
 if args.gpu:
-    subprocess.run([sys.executable, str(root / 'tools/prepare_gpu_renderer.py'), str(overlay)], check=True)
+    live = (source / 'port/render/rd_live_pic.c').read_text()
+
+    def live_replace(old, new):
+        global live
+        assert live.count(old) == 1, old
+        live = live.replace(old, new, 1)
+
+    live_replace(
+        '#include <SDL3/SDL.h>',
+        '#include <pthread.h>'
+    )
+
+    live_replace(
+        '    SDL_Thread *thread;',
+        '    pthread_t thread;\n    int thread_live;'
+    )
+
+    marker = 'static bool copyJoin(bool wait)'
+    live_replace(marker, '''static void *copyMainNx(void *unused)
+{
+    (void)copyMain(unused);
+    return NULL;
+}
+
+''' + marker)
+
+    live_replace(
+        '''    if (s_cp.thread) {
+        SDL_WaitThread(s_cp.thread, NULL);
+        s_cp.thread = NULL;
+    }''',
+        '''    if (s_cp.thread_live) {
+        if (pthread_join(s_cp.thread, NULL) != 0) {
+            abort();
+        }
+        s_cp.thread_live = 0;
+    }'''
+    )
+
+    live_replace(
+        '''    s_cp.thread = s_cp.src ? SDL_CreateThread(copyMain, "rd live copy", NULL) : NULL;
+    if (!s_cp.thread) {''',
+        '''    s_cp.thread_live = s_cp.src &&
+        pthread_create(&s_cp.thread, NULL, copyMainNx, NULL) == 0;
+    if (!s_cp.thread_live) {'''
+    )
+
+    (overlay / 'port/render/rd_live_pic.c').write_text(live)
+
+
+if args.gpu:
     # Windows Python receives converted argv from MSYS, but paths embedded
     # inside the manifest are data and need explicit host-path conversion.
     shader_cmake = (source / 'cmake/IcoShaders.cmake').read_text()
